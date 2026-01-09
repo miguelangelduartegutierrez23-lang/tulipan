@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para ti 🌷</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌷 Para ti, amor</h1>
+
+    <!-- TULIPÁN POR ETAPAS -->
+    <div id="flower">🌱</div>
+
+    <!-- ETAPAS -->
+    <div id="stages" class="hidden">
+
+        <section class="card">
+            <h2>🌱 El comienzo</h2>
+            <p>Todo empieza pequeño, pero con intención.</p>
+        </section>
+
+        <section class="card">
+            <h2>🍃 El crecimiento</h2>
+            <p>Lo que es real crece con paciencia.</p>
+        </section>
+
+        <section class="card">
+            <h2>🌷 El resultado</h2>
+            <p>Cuando se hace con el corazón, florece.</p>
+        </section>
+
+    </div>
+
+    <!-- CRONÓMETRO -->
+    <div id="timer" class="hidden">
+        ⌛ Cuenta los días de conocerte y amarte 💖<br>
+        <span id="time"></span>
+    </div>
+
+    <!-- CARTA -->
+    <div id="letterBox" class="hidden">
+        <h2>💌 Carta para ti</h2>
+        <p id="letter"></p>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="music" src="music1.mp3" loop></audio>
+
+</div>
+
+<script>
+/* ===== TULIPÁN POR ETAPAS ===== */
+const flower = document.getElementById("flower");
+
+setTimeout(() => flower.textContent = "🌱", 500);
+setTimeout(() => flower.textContent = "🍃", 1500);
+setTimeout(() => flower.textContent = "🌷", 2500);
+
+setTimeout(() => {
+    document.getElementById("stages").classList.remove("hidden");
+}, 3200);
+
+/* ===== CONTADOR (30 JUNIO 2025) ===== */
+const startDate = new Date("2025-06-30T00:00:00");
+const timeEl = document.getElementById("time");
+
+function updateTime() {
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    timeEl.textContent =
+        `${days} días, ${hours} horas, ${minutes} minutos, ${seconds} segundos`;
+}
+
+setInterval(updateTime, 1000);
+updateTime();
+
+setTimeout(() => {
+    document.getElementById("timer").classList.remove("hidden");
+}, 4200);
+
+/* ===== CARTA ESCRITA ===== */
+const letterText = `Jenny, amor...
+
+Tal vez aún no es algo oficial, pero lo que siento por ti es real.
+Desde el primer momento en que te conocí, algo en mí cambió.
+No sé en qué momento exacto pasó, solo sé que empecé a pensarte más,
+a sonreír sin razón y a sentir tranquilidad cuando hablo contigo.
+
+Te amo, aunque aún estemos construyendo lo nuestro.
+Te quiero con calma, con respeto y con intención.
+Como este tulipán… creciendo poco a poco, pero con el corazón.
+
+Con cariño,
+Tu amor 💖`;
+
+const letterEl = document.getElementById("letter");
+let i = 0;
+
+function typeLetter() {
+    if (i < letterText.length) {
+        letterEl.textContent += letterText.charAt(i);
+        i++;
+        setTimeout(typeLetter, 40);
+    }
+}
+
+setTimeout(() => {
+    document.getElementById("letterBox").classList.remove("hidden");
+    typeLetter();
+}, 5200);
+
+/* ===== MÚSICA (PRIMER TOQUE) ===== */
+const music = document.getElementById("music");
+let musicStarted = false;
+
+function startMusic() {
+    if (!musicStarted) {
+        music.play().catch(() => {});
+        musicStarted = true;
+        document.removeEventListener("click", startMusic);
+        document.removeEventListener("touchstart", startMusic);
+    }
+}
+
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);
+</script>
+
+</body>
+</html>

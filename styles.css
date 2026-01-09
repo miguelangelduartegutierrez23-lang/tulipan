@@ -1,0 +1,98 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #1a1a1a, #000000);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Contenedor */
+.container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Título */
+h1 {
+    margin-bottom: 20px;
+}
+
+/* Tulipán */
+#flower {
+    font-size: 80px;
+    margin: 20px 0;
+}
+
+/* Tarjetas */
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 14px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.card p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* ⏳ CRONÓMETRO */
+#timer {
+    margin-top: 25px;
+    padding: 14px 16px;
+    font-size: 18px;
+    font-weight: bold;
+    background: rgba(255, 182, 193, 0.15);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 182, 193, 0.4);
+    color: #ffd6e8;
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.25);
+    text-align: center;
+}
+
+#timer span {
+    display: block;
+    margin-top: 6px;
+}
+
+/* Carta */
+#letterBox {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.08);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+#letter {
+    white-space: pre-line;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* Ocultar */
+.hidden {
+    display: none;
+}
+
+/* 📱 Celular */
+@media (max-width: 480px) {
+    #flower {
+        font-size: 70px;
+    }
+
+    #timer {
+        font-size: 20px;
+        padding: 16px;
+    }
+}
